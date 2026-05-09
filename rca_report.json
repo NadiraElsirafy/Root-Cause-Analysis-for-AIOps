@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-05-09T11:50:41.980512Z",
+  "incident_id": "INC-C8B9D34F",
+  "incident_window": {
+    "start": "2026-03-10T18:26:19.890000+00:00",
+    "end": "2026-03-10T19:04:08.036000+00:00",
+    "duration": "0:37:48.146000"
+  },
+  "timeline_phases": {
+    "normal_state": "2026-03-10T03:50:02",
+    "anomaly_start": "2026-03-10T18:26:19",
+    "peak_incident": "2026-03-10T18:45:24",
+    "recovery_start": "2026-03-10T19:04:09"
+  },
+  "root_cause_endpoint": "api/slow?hard=1",
+  "primary_signal": "latency_spike",
+  "signal_deltas": {
+    "latency_increase_pct": 1442.3,
+    "error_rate_increase_pp": 45.8,
+    "baseline_avg_latency": 232.0,
+    "anomaly_avg_latency": 3578.0,
+    "anomaly_p95_latency": 7714.1,
+    "baseline_error_rate": 14.59,
+    "anomaly_error_rate": 60.36
+  },
+  "endpoint_attribution": [
+    {
+      "endpoint": "api/slow?hard=1",
+      "traffic_share": 50.9,
+      "avg_latency_ms": 6532.0,
+      "latency_ratio": 130.64,
+      "error_rate": 100.0,
+      "score": 40.2968,
+      "normal_avg_ms": 50
+    },
+    {
+      "endpoint": "api/error",
+      "traffic_share": 9.5,
+      "avg_latency_ms": 58.2,
+      "latency_ratio": 0.96,
+      "error_rate": 100.0,
+      "score": 0.4546,
+      "normal_avg_ms": 60.5
+    },
+    {
+      "endpoint": "api/normal",
+      "traffic_share": 20.5,
+      "avg_latency_ms": 39.4,
+      "latency_ratio": 0.99,
+      "error_rate": 0.0,
+      "score": 0.1217,
+      "normal_avg_ms": 39.9
+    },
+    {
+      "endpoint": "api/slow",
+      "traffic_share": 19.1,
+      "avg_latency_ms": 1253.5,
+      "latency_ratio": 1.0,
+      "error_rate": 0.0,
+      "score": 0.115,
+      "normal_avg_ms": 1250.4
+    }
+  ],
+  "error_category_analysis": [
+    {
+      "category": "TIMEOUT_ERROR",
+      "anomaly_count": 764,
+      "normal_count": 0,
+      "anomaly_rate": 50.9,
+      "normal_rate": 0.0,
+      "spike_factor": 508994004.0
+    },
+    {
+      "category": "SERVER_ERROR",
+      "anomaly_count": 142,
+      "normal_count": 4800,
+      "anomaly_rate": 9.46,
+      "normal_rate": 9.9,
+      "spike_factor": 0.96
+    },
+    {
+      "category": "NO_ERROR",
+      "anomaly_count": 595,
+      "normal_count": 41320,
+      "anomaly_rate": 39.64,
+      "normal_rate": 85.2,
+      "spike_factor": 0.47
+    },
+    {
+      "category": "DATABASE_ERROR",
+      "anomaly_count": 0,
+      "normal_count": 2379,
+      "anomaly_rate": 0.0,
+      "normal_rate": 4.91,
+      "spike_factor": 0.0
+    }
+  ],
+  "primary_error_category": "TIMEOUT_ERROR",
+  "supporting_evidence": [
+    "Average latency rose 1442% above baseline during the anomaly window.",
+    "Error rate reached 60.4% (baseline 14.6%).",
+    "Endpoint 'api/slow?hard=1' handled 50.9% of anomaly-window traffic with 6532.0 ms avg latency (\u00d7130.64 vs. normal).",
+    "Endpoint 'api/error' handled 9.5% of anomaly-window traffic with 58.2 ms avg latency (\u00d70.96 vs. normal).",
+    "Error category 'TIMEOUT_ERROR' spiked 508994004.0\u00d7 vs. baseline."
+  ],
+  "confidence_score": 0.99,
+  "confidence_breakdown": {
+    "latency_component": 0.4,
+    "error_component": 0.3,
+    "endpoint_component": 0.3
+  },
+  "recommended_action": "Implement request timeouts and circuit-breaker for the slow-path handler. Add autoscaling rules triggered by p95 latency > 2000 ms."
+}
